@@ -1,5 +1,7 @@
 Welcome to the sewer wiki!
 
+This is currently discussion about sewer internals - the existing user documentation for cli.py is still just the notes on the [sewer home page](https://github.com/komuw/sewer) and cli.py's internal help.
+
 I (mmaney, clone plus proposed and experimental changes [over here](https://github.com/mmaney/sewer) have been working on some additions and changes to sewer since the last cert renewal when I found LE's staging was no longer working with sewer.  As often happens when you're diving deep into code you've only skimmed before, I've found a lot of little things, as well as some existing bugs that might be helped by some of the changes.  I expect this page will end up being refactored topically, but one step at a time.
 
 **Current branches ready for testing & comments**
@@ -8,9 +10,11 @@ I (mmaney, clone plus proposed and experimental changes [over here](https://gith
 
 **Proposals and experimental changes**
 
+_Beyond smart-nonces_ - As I understand it, requests always creates a new HTTP connection to LE for every step.  If LE (or other ACME providers) support it (_Q: do they?_), the request wrapper that's part of smart-nonces should make it easy to use a persistent connection.  _The requests documentation seems sketchy about the details of connections - do they have to be manually reconnected if the host drops/times out?_
+
 _RFC8555_ - ACME v.2 including the Post-as-Get changes that have made staging incompatible
 
-_Discussion of API_ of sewer-as-library, since some things MUST change to implement Post-as-Get.  I hope those will be below the layer of methods and attributes that people actually use.
+_Examination_ of [API of sewer as library](https://github.com/komuw/sewer/wiki/sewer-as-lib-API), since some things MUST change to implement Post-as-Get.  I hope those will be below the layer of methods and attributes that people actually use.  But working on getting the latest RFC8555 changes working I've come across a number of other things that seem in need of refactoring.
 
 _DNS provider interface and organization_
 * Add/remove multiple challenges (original motivation in [#91](https://github.com/komuw/sewer/issues/91), may also be more efficient by batching changes to the DNS provider.  
