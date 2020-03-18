@@ -22,7 +22,8 @@ _DNS provider interface and organization_
 * Get rid of the mess of places where each provider is imported (two __init__.py at least).  Is that actually used by sewer-as-library users other than cli.py?
 * Make it easier to add & use new DNS providers, especially through cli.py.  Includes out-of-tree provider modules, even if no one uses those outside of development. :-)
 
-
+_[Enable real testing with pebble](https://github.com/komuw/sewer/wiki/Testing-sewer-against-the-pebble-server)_
+It's hard to test the protocol implementation without using a working ACME server.  For obvious reasons, LE doesn't want every ACME client's CI system hitting their servers, and strongly suggest using pebble for testing.  The goal is to allow sewer's testing to move to running actual protocol exchanges instead of mocking all that.
 
 
 
