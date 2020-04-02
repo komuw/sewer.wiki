@@ -16,10 +16,12 @@ _RFC8555_ - ACME v.2 including the Post-as-Get changes that have made staging in
 
 _Examination_ of [API of sewer as library](https://github.com/komuw/sewer/wiki/sewer-as-lib-API), since some things MUST change to implement Post-as-Get.  I hope those will be below the layer of methods and attributes that people actually use.  But working on getting the latest RFC8555 changes working I've come across a number of other things that seem in need of refactoring.
 
-_DNS provider interface and organization_
+_DNS\\\\\\ AUTH provider interface and organization_
+
+This needs to be revisited (and expanded) after absorbing the http-01 commit and its immediate effects.  In short, I can see no advantage in segregating dns-01 and http-01 providers...
 * Add/remove multiple challenges (original motivation in [#91](https://github.com/komuw/sewer/issues/91), may also be more efficient by batching changes to the DNS provider.  
-* Add a _commit_ method to post all accumulated batches?  _cleanup_?
-* Get rid of the mess of places where each provider is imported (two __init__.py at least).  Is that actually used by sewer-as-library users other than cli.py?
+* Add a _commit_ method to post all accumulated batches?  _cleanup_? _probably not, if they can all be added in one call_
+* Get rid of the mess of places where each provider is imported (two __init__.py at least).  Is that actually used by sewer-as-library users other than cli.py?  _yeah, those import farms are dead in the not-so-long run_
 * Make it easier to add & use new DNS providers, especially through cli.py.  Includes out-of-tree provider modules, even if no one uses those outside of development. :-)
 
 _[Enable real testing with pebble](https://github.com/komuw/sewer/wiki/Testing-sewer-against-the-pebble-server)_
