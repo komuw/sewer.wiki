@@ -1,7 +1,0 @@
-It requires nothing but the correct ACME_DIRECTORY_URL to get it to talk to a pebble server, though it fails immediately because pebble uses an intentionally invalid SSL certificate. This was the original motivation for wrap-requests ([#155](https://github.com/komuw/sewer/commit/ab1c51fef130e8a9d846cbe17f4920b982fd3a21), nee request-wrappers, subsumed into smart-nonces, finally cut back to essential wrapper and made to work with mocked tests): to provide a single point to add common options, such as UserAgent, and now `verify=False`, to the requests (after adding ACME_VERIFY parameter to Client, of course).  With that in place (VERIFY coming soon), one can run a simple cert request up to get_identifier_authorization, where the first GET request that was changed to post-as-get in the current revision of RFC8555 is made.  Current WIP is cleaning up and organizing changes already made, crudely, to speak the revised ACME protocol the way pebble (and LE staging since December 2019) now requires.
-
-I wasn't going to talk about setting up and running the pebble server at all, but a few things.  You will want to setup a suitable config file and pass that to pebble with `-config <path to file>`.  And when running tests, you'll want to ignore a boatload of warnings that originate in urllib3 about the hazards of turning SSL certificate verification off.  I've been using the over-broad `-Wignore` with my minimal test script.
-
-The goal behind running against pebble is, of course, to be able to test the protocol itself, hopefully in the CI.
-
-mmaney, 2020-03-25
